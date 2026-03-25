@@ -3,13 +3,15 @@ import {Text} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import SplashScreen from '../screens/SplashScreen';
+import OnboardingScreen from '../screens/OnboardingScreen';
 import HomeScreen from '../screens/HomeScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import WishlistScreen from '../screens/WishlistScreen';
 import LiveStreamScreen from '../screens/LiveStreamScreen';
 import CheckoutScreen from '../screens/CheckoutScreen';
 import ProductDetailScreen from '../screens/ProductDetailScreen';
 import OrderConfirmationScreen from '../screens/OrderConfirmationScreen';
+import SearchScreen from '../screens/SearchScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -41,6 +43,15 @@ function MainApp() {
         }}
       />
       <Tab.Screen
+        name="Wishlist"
+        component={WishlistScreen}
+        options={{
+          tabBarIcon: ({color}) => (
+            <Text style={{fontSize: 22, color}}>❤️</Text>
+          ),
+        }}
+      />
+      <Tab.Screen
         name="Profile"
         component={ProfileScreen}
         options={{
@@ -62,7 +73,7 @@ export default function AppNavigator() {
           animation: 'slide_from_right',
           contentStyle: {backgroundColor: '#1A1A2E'},
         }}>
-        <Stack.Screen name="Splash" component={SplashScreen} />
+        <Stack.Screen name="Onboarding" component={OnboardingScreen} />
         <Stack.Screen name="MainApp" component={MainApp} />
         <Stack.Screen
           name="LiveStream"
@@ -76,6 +87,16 @@ export default function AppNavigator() {
           options={{animation: 'slide_from_bottom'}}
         />
         <Stack.Screen name="OrderConfirmation" component={OrderConfirmationScreen} />
+        <Stack.Screen
+          name="Search"
+          component={SearchScreen}
+          options={{animation: 'slide_from_bottom'}}
+        />
+        <Stack.Screen
+          name="Wishlist"
+          component={WishlistScreen}
+          options={{animation: 'slide_from_right'}}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
