@@ -12,6 +12,7 @@ import CheckoutScreen from '../screens/CheckoutScreen';
 import ProductDetailScreen from '../screens/ProductDetailScreen';
 import OrderConfirmationScreen from '../screens/OrderConfirmationScreen';
 import SearchScreen from '../screens/SearchScreen';
+import OrderTrackingScreen from '../screens/OrderTrackingScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -95,6 +96,11 @@ export default function AppNavigator() {
         <Stack.Screen
           name="Wishlist"
           component={WishlistScreen}
+          options={{animation: 'slide_from_right'}}
+        />
+        <Stack.Screen
+          name="OrderTracking"
+          component={OrderTrackingScreen}
           options={{animation: 'slide_from_right'}}
         />
       </Stack.Navigator>

@@ -52,7 +52,14 @@ export default function OrderConfirmationScreen({route, navigation}) {
 
       {/* Bottom Buttons */}
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.trackBtn}>
+        <TouchableOpacity
+          style={styles.trackBtn}
+          onPress={() =>
+            navigation.navigate('OrderTracking', {
+              orderId: orderNumber,
+              product: route.params?.product,
+            })
+          }>
           <Text style={styles.trackBtnText}>Track Order</Text>
         </TouchableOpacity>
         <TouchableOpacity
